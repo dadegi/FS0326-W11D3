@@ -117,6 +117,145 @@ for (let i = 0; i < myBooks.length; i++) {
 			bookString += ', da leggere';
 			break;
 	}
-    newLi.textContent = bookString;
-    myLibrary!.appendChild(newLi);
+	newLi.textContent = bookString;
+	myLibrary!.appendChild(newLi);
 }
+
+interface Ebook extends Book {
+	size: number;
+}
+
+const digitalBook: Ebook = {
+	id: 4,
+	title: 'Kitchen',
+	year: 1995,
+	read: true,
+	size: 25,
+};
+
+console.log(digitalBook);
+
+// Utility types: tipi derivati dalle interfacce esistenti
+type FormBook = Omit<Book, 'id'>; // nel tipo c'è tutto tranne l'id
+type PatchBook = Partial<Book>; // tutte le proprietà diventano opzionali, ad esempio per una PATCH
+type PrintBook = Pick<Book, 'title' | 'year'>; // per generare un oggetto con le sole proprietà indicate
+
+const bookFromForm: FormBook = {
+	title: 'Francesco',
+	year: 2025,
+	read: true,
+};
+
+const modifiedBook: PatchBook = {
+	year: 2021,
+	read: false,
+};
+
+const textBook: PrintBook = {
+	title: 'Seta',
+	year: 2021,
+};
+
+// ENUM: se il primo elemento è un numero, gli altri si numerano da soli
+enum Months {
+	Gennaio = 0,
+	Febbraio,
+	Marzo,
+	Aprile,
+	Maggio,
+	Giugno,
+	Luglio,
+	Agosto,
+	Settembre,
+	Ottobre,
+	Novembre,
+	Dicembre,
+}
+
+console.log(Months);
+
+// FETCH CON INTERFACE
+const postComments = document.querySelector('#postComments');
+const fetchError = document.querySelector('#fetchError');
+
+interface PostComment {
+	postId: number;
+	id: number;
+	name: string;
+	email: string;
+	body: string;
+}
+
+const getComments = async () => {
+	try {
+		const response = await fetch(
+			'https://jsonplaceholder.typicode.com/comments',
+		);
+		if (!response.ok) throw new Error(`HTTP ${response.status}`);
+		// response.json è any; con l'interfaccia si indica come devono essere raccolti i dati
+		const data: PostComment[] = await response.json();
+		printComments(data.slice(0, 50));
+	} catch (err) {
+		// nel catch err è unknown: prima di leggerne le proprietà va vincolato al tipo Error
+
+		err instanceof Error
+			? (fetchError!.textContent = err.message)
+			: (fetchError!.textContent = 'Errore sconosciuto');
+	}
+};
+
+function printComments(commentsList: PostComment[]) {
+	commentsList.forEach((comment) => {
+		const newP = document.createElement('p');
+		newP.textContent = `Commento di ${comment.email}: ${comment.body}`;
+		postComments?.appendChild(newP);
+	});
+}
+getComments();
+
+// FUNZIONI
+const mySum = (num1: number, num2: number, num3?: number): number => {
+	return num1 + num2 + (num3 ?? 0);
+};
+
+console.log(mySum(4, 9));
+console.log(mySum(3, 5, 7));
+
+// GENERICS: il tipo viene fissato quando l'elemento contrassegnato con il generic si utilizza
+function myGenericList<T>(list: T[]): T | undefined {
+	return list.at(0);
+}
+
+const numbersList = myGenericList([1, 2, 3]);
+const stringList = myGenericList(['Pippo', 'Pluto', 'Paperino']);
+
+console.log(numbersList, stringList);
+
+interface Employee<T> {
+	name: string;
+	office: string;
+	area: T;
+}
+
+const employees: Employee<string | { city: string; prefix: string }>[] = [
+	{
+		name: 'Mario Rossi',
+		office: 'Amministrazione',
+		area: 'Napoli',
+	},
+	{
+		name: 'Aldo Bianchi',
+		office: 'Ragioneria',
+		area: {
+			city: 'Milano',
+			prefix: '02',
+		},
+	},
+	{
+		name: 'Giovanna Neri',
+		office: 'Risorse umane',
+		area: 'Roma',
+	},
+];
+
+console.log(employees);

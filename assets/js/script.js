@@ -91,3 +91,102 @@ for (let i = 0; i < myBooks.length; i++) {
     newLi.textContent = bookString;
     myLibrary.appendChild(newLi);
 }
+const digitalBook = {
+    id: 4,
+    title: 'Kitchen',
+    year: 1995,
+    read: true,
+    size: 25,
+};
+console.log(digitalBook);
+const bookFromForm = {
+    title: 'Francesco',
+    year: 2025,
+    read: true,
+};
+const modifiedBook = {
+    year: 2021,
+    read: false,
+};
+const textBook = {
+    title: 'Seta',
+    year: 2021,
+};
+// ENUM: se il primo elemento è un numero, gli altri si numerano da soli
+var Months;
+(function (Months) {
+    Months[Months["Gennaio"] = 0] = "Gennaio";
+    Months[Months["Febbraio"] = 1] = "Febbraio";
+    Months[Months["Marzo"] = 2] = "Marzo";
+    Months[Months["Aprile"] = 3] = "Aprile";
+    Months[Months["Maggio"] = 4] = "Maggio";
+    Months[Months["Giugno"] = 5] = "Giugno";
+    Months[Months["Luglio"] = 6] = "Luglio";
+    Months[Months["Agosto"] = 7] = "Agosto";
+    Months[Months["Settembre"] = 8] = "Settembre";
+    Months[Months["Ottobre"] = 9] = "Ottobre";
+    Months[Months["Novembre"] = 10] = "Novembre";
+    Months[Months["Dicembre"] = 11] = "Dicembre";
+})(Months || (Months = {}));
+console.log(Months);
+// FETCH CON INTERFACE
+const postComments = document.querySelector('#postComments');
+const fetchError = document.querySelector('#fetchError');
+const getComments = async () => {
+    try {
+        const response = await fetch('https://jsonplaceholder.typicode.com/comments');
+        if (!response.ok)
+            throw new Error(`HTTP ${response.status}`);
+        // response.json è any; con l'interfaccia si indica come devono essere raccolti i dati
+        const data = await response.json();
+        printComments(data.slice(0, 50));
+    }
+    catch (err) {
+        // nel catch err è unknown: prima di leggerne le proprietà va vincolato al tipo Error
+        err instanceof Error
+            ? (fetchError.textContent = err.message)
+            : (fetchError.textContent = 'Errore sconosciuto');
+    }
+};
+function printComments(commentsList) {
+    commentsList.forEach((comment) => {
+        const newP = document.createElement('p');
+        newP.textContent = `Commento di ${comment.email}: ${comment.body}`;
+        postComments?.appendChild(newP);
+    });
+}
+getComments();
+// FUNZIONI
+const mySum = (num1, num2, num3) => {
+    return num1 + num2 + (num3 ?? 0);
+};
+console.log(mySum(4, 9));
+console.log(mySum(3, 5, 7));
+// GENERICS: il tipo viene fissato quando l'elemento contrassegnato con il generic si utilizza
+function myGenericList(list) {
+    return list.at(0);
+}
+const numbersList = myGenericList([1, 2, 3]);
+const stringList = myGenericList(['Pippo', 'Pluto', 'Paperino']);
+console.log(numbersList, stringList);
+const employees = [
+    {
+        name: 'Mario Rossi',
+        office: 'Amministrazione',
+        area: 'Napoli',
+    },
+    {
+        name: 'Aldo Bianchi',
+        office: 'Ragioneria',
+        area: {
+            city: 'Milano',
+            prefix: '02',
+        },
+    },
+    {
+        name: 'Giovanna Neri',
+        office: 'Risorse umane',
+        area: 'Roma',
+    },
+];
+console.log(employees);
