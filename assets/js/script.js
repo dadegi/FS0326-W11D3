@@ -89,7 +89,7 @@ for (let i = 0; i < myBooks.length; i++) {
             break;
     }
     newLi.textContent = bookString;
-    myLibrary.appendChild(newLi);
+    myLibrary?.appendChild(newLi);
 }
 const digitalBook = {
     id: 4,

@@ -118,7 +118,7 @@ for (let i = 0; i < myBooks.length; i++) {
 			break;
 	}
 	newLi.textContent = bookString;
-	myLibrary!.appendChild(newLi);
+	myLibrary?.appendChild(newLi);
 }
 
 interface Ebook extends Book {
